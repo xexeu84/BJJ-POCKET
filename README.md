@@ -113,8 +113,8 @@ Si no mejora una de estas, no entra al sprint.
 
 ## Seed escuela + profesor (remoto)
 1. Este script crea/actualiza:
-   1. usuario escuela `escueladebjjpuertadelangel@gmail.com`,
-   2. usuario profesor `xexeu84@gmail.com`,
+   1. usuario escuela definido por variable de entorno,
+   2. usuario profesor definido por variable de entorno,
    3. academia verificada `Escuela de jiujitsu brasileño puerta del angel (frees tyle cd)`,
    4. perfiles `teacher` con `belt = brown` y `home_academy_id` enlazado.
 2. Requiere que `supabase/schema.sql` ya este aplicado en el proyecto remoto.
@@ -122,7 +122,12 @@ Si no mejora una de estas, no entra al sprint.
    1. `cd web`
    2. `$env:SUPABASE_URL="https://<project-ref>.supabase.co"`
    3. `$env:SUPABASE_SERVICE_ROLE_KEY="<service_role_key>"`
-   4. `node scripts/seed_school_and_teacher.mjs`
+   4. `$env:SEED_SCHOOL_EMAIL="<school_email>"`
+   5. `$env:SEED_SCHOOL_PASSWORD="<school_password>"`
+   6. `$env:SEED_TEACHER_EMAIL="<teacher_email>"`
+   7. `$env:SEED_TEACHER_PASSWORD="<teacher_password>"`
+   8. `$env:SEED_TEACHER_FULL_NAME="<teacher_full_name>"`
+   9. `node scripts/seed_school_and_teacher.mjs`
 
 ## Operacion 100% cloud (sin servidor local)
 1. El repo ya incluye pipeline en `.github/workflows/cloud-cicd.yml`.
@@ -140,6 +145,11 @@ Si no mejora una de estas, no entra al sprint.
    6. `VERCEL_TOKEN`: token de Vercel.
    7. `VERCEL_ORG_ID`: id de team/usuario Vercel.
    8. `VERCEL_PROJECT_ID`: id del proyecto Vercel.
+   9. `SEED_SCHOOL_EMAIL`: email de cuenta escuela para seed remoto.
+   10. `SEED_SCHOOL_PASSWORD`: password de cuenta escuela para seed remoto.
+   11. `SEED_TEACHER_EMAIL`: email de cuenta profesor para seed remoto.
+   12. `SEED_TEACHER_PASSWORD`: password de cuenta profesor para seed remoto.
+   13. `SEED_TEACHER_FULL_NAME`: nombre completo del profesor para seed remoto.
 4. Flujo recomendado:
    1. push a rama feature,
    2. pull request a `main`,

@@ -67,8 +67,8 @@ export default function App() {
   const [activeTab, setActiveTab] = useState<TabId>('overview');
   const [userEmail, setUserEmail] = useState<string | null>(null);
   const [authMode, setAuthMode] = useState<'login' | 'signup'>('login');
-  const [authEmail, setAuthEmail] = useState('escueladebjjpuertadelangel@gmail.com');
-  const [authPassword, setAuthPassword] = useState('Estaesfacil22@');
+  const [authEmail, setAuthEmail] = useState('');
+  const [authPassword, setAuthPassword] = useState('');
   const [msg, setMsg] = useState<Msg>(null);
   const [loading, setLoading] = useState(false);
   const [kidsMode, setKidsMode] = useState(false);

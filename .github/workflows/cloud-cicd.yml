@@ -77,6 +77,11 @@ jobs:
         env:
           SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
           SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
+          SEED_SCHOOL_EMAIL: ${{ secrets.SEED_SCHOOL_EMAIL }}
+          SEED_SCHOOL_PASSWORD: ${{ secrets.SEED_SCHOOL_PASSWORD }}
+          SEED_TEACHER_EMAIL: ${{ secrets.SEED_TEACHER_EMAIL }}
+          SEED_TEACHER_PASSWORD: ${{ secrets.SEED_TEACHER_PASSWORD }}
+          SEED_TEACHER_FULL_NAME: ${{ secrets.SEED_TEACHER_FULL_NAME }}
 
   web-deploy-vercel:
     name: Web Deploy (Vercel)

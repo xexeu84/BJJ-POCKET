@@ -2,9 +2,22 @@ import { createClient } from '@supabase/supabase-js';
 
 const SUPABASE_URL = process.env.SUPABASE_URL;
 const SUPABASE_SERVICE_ROLE_KEY = process.env.SUPABASE_SERVICE_ROLE_KEY;
+const SCHOOL_EMAIL = process.env.SEED_SCHOOL_EMAIL;
+const SCHOOL_PASSWORD = process.env.SEED_SCHOOL_PASSWORD;
+const TEACHER_EMAIL = process.env.SEED_TEACHER_EMAIL;
+const TEACHER_PASSWORD = process.env.SEED_TEACHER_PASSWORD;
+const TEACHER_FULL_NAME =
+  process.env.SEED_TEACHER_FULL_NAME || 'MARCELO AUGUSTO BORGES GUIMARAES';
 
 if (!SUPABASE_URL || !SUPABASE_SERVICE_ROLE_KEY) {
   console.error('Missing SUPABASE_URL or SUPABASE_SERVICE_ROLE_KEY');
+  process.exit(1);
+}
+
+if (!SCHOOL_EMAIL || !SCHOOL_PASSWORD || !TEACHER_EMAIL || !TEACHER_PASSWORD) {
+  console.error(
+    'Missing seed user env vars. Required: SEED_SCHOOL_EMAIL, SEED_SCHOOL_PASSWORD, SEED_TEACHER_EMAIL, SEED_TEACHER_PASSWORD',
+  );
   process.exit(1);
 }
 
@@ -143,8 +156,8 @@ async function upsertProfile({ id, displayName, role, belt, city, country, homeA
 
 async function main() {
   const schoolUser = await ensureUser({
-    email: 'escueladebjjpuertadelangel@gmail.com',
-    password: 'Estaesfacil22@',
+    email: SCHOOL_EMAIL,
+    password: SCHOOL_PASSWORD,
     userMetadata: {
       profile_type: 'school_account',
       school_name: 'Escuela de jiujitsu brasileño puerta del angel (frees tyle cd)',
@@ -152,10 +165,10 @@ async function main() {
   });
 
   const marceloUser = await ensureUser({
-    email: 'xexeu84@gmail.com',
-    password: 'Estaesfacil22@',
+    email: TEACHER_EMAIL,
+    password: TEACHER_PASSWORD,
     userMetadata: {
-      full_name: 'MARCELO AUGUSTO BORGES GUIMARAES',
+      full_name: TEACHER_FULL_NAME,
       birth_date: '1984-05-15',
       gender: 'male',
       origin_country: 'BR',
@@ -182,7 +195,7 @@ async function main() {
 
   await upsertProfile({
     id: marceloUser.id,
-    displayName: 'MARCELO AUGUSTO BORGES GUIMARAES',
+    displayName: TEACHER_FULL_NAME,
     role: 'teacher',
     belt: 'brown',
     city: 'Madrid',
